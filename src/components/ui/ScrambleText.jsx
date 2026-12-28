@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 
 export const ScrambleText = () => {
-  const fullName = "Shinobi Coder",
+  const fullName = "Seto Yoki",
     alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
     [firstName, setFirstName] = useState(""),
     [lastName, setLastName] = useState("");

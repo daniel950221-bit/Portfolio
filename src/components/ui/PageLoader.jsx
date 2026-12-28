@@ -35,14 +35,14 @@ export function PageLoader({ onComplete }) {
           <div className="portfolio-loader-ring portfolio-loader-ring-outer" />
           <div className="portfolio-loader-ring portfolio-loader-ring-inner" />
           <div className="portfolio-loader-portrait-glow" />
-          <img src={portraitSrc} alt="Shinobi Coder" className="portfolio-loader-portrait" />
+          <img src={portraitSrc} alt="Seto Yoki" className="portfolio-loader-portrait" />
           <div className="portfolio-loader-index">01</div>
         </div>
         <div className="portfolio-loader-copy">
           <p className="portfolio-loader-kicker">
             {isJapanese ? "AI · フルスタックエンジニア" : "AI · FULL-STACK ENGINEER"}
           </p>
-          <h1>Shinobi Coder</h1>
+          <h1>Seto Yoki</h1>
           <div className="portfolio-loader-status">
             <span className="portfolio-loader-pulse" />
             <span>{isJapanese ? "ポートフォリオを読み込み中" : "Loading portfolio"}</span>
