@@ -1,9 +1,15 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import confetti from "canvas-confetti";
 import { ChevronDown } from "lucide-react";
 import { SiGithub, SiGmail, SiTelegram } from "react-icons/si";
 import { ScrambleText } from "@/components/ui/ScrambleText";
 import { useLanguage } from "@/context/LanguageContext";
+
+const HeroEmblem3D = lazy(() =>
+  import("@/components/hero/HeroEmblem3D").then((module) => ({
+    default: module.HeroEmblem3D,
+  })),
+);
 
 const RoleTypewriter = () => {
   const { t } = useLanguage(),
@@ -165,67 +171,10 @@ export const Hero = () => {
             </div>
           </div>
           <div className="w-full lg:w-1/2 flex justify-center order-1 lg:order-2 mb-8 lg:mb-0">
-            <div className="relative">
-              <div className="absolute inset-0 w-64 h-64 sm:w-72 sm:h-72 md:w-80 md:h-80 lg:w-96 lg:h-96 rounded-full bg-gradient-to-br from-green-50 via-white to-green-100 dark:from-green-900/30 dark:via-gray-800/50 dark:to-green-800/30 shadow-xl">
-                <div className="absolute top-6 sm:top-8 left-4 sm:left-6 right-4 sm:right-6 space-y-1.5 sm:space-y-2 opacity-30 dark:opacity-25">
-                  <div className="h-0.5 sm:h-1 bg-green-400 dark:bg-green-300 rounded-full w-[90%]" />
-                  <div className="h-0.5 sm:h-1 bg-green-300 dark:bg-green-400 rounded-full w-[75%]" />
-                  <div className="h-0.5 sm:h-1 bg-green-200 dark:bg-green-500 rounded-full w-[95%]" />
-                </div>
-                <div className="absolute top-12 sm:top-16 left-3 sm:left-4 right-3 sm:right-4 space-y-2 sm:space-y-3 opacity-20 dark:opacity-15 text-xs text-gray-700 dark:text-gray-300">
-                  <div className="space-y-0.5 sm:space-y-1">
-                    <div className="h-1.5 sm:h-2 bg-gray-400 dark:bg-gray-300 rounded w-[85%]" />
-                    <div className="h-0.5 sm:h-1 bg-gray-300 dark:bg-gray-400 rounded w-[80%]" />
-                    <div className="h-0.5 sm:h-1 bg-gray-300 dark:bg-gray-400 rounded w-[75%]" />
-                  </div>
-                  <div className="space-y-0.5 sm:space-y-1">
-                    <div className="h-1.5 sm:h-2 bg-green-400 dark:bg-green-300 rounded w-[85%]" />
-                    <div className="h-0.5 sm:h-1 bg-green-300 dark:bg-green-400 rounded w-[90%]" />
-                  </div>
-                </div>
-                <div className="absolute bottom-6 sm:bottom-8 left-3 sm:left-6 right-3 sm:right-6 flex flex-wrap gap-0.5 sm:gap-1 opacity-30 dark:opacity-25">
-                  <div className="px-1.5 sm:px-2 py-0.5 sm:py-1 bg-green-200 dark:bg-green-700 rounded-full text-xs text-green-800 dark:text-green-200">
-                    #React
-                  </div>
-                  <div className="px-1.5 sm:px-2 py-0.5 sm:py-1 bg-green-200 dark:bg-green-700 rounded-full text-xs text-green-800 dark:text-green-200">
-                    #Web
-                  </div>
-                  <div className="px-1.5 sm:px-2 py-0.5 sm:py-1 bg-yellow-200 dark:bg-yellow-700 rounded-full text-xs text-yellow-800 dark:text-yellow-200">
-                    #Blog
-                  </div>
-                </div>
-                <div className="absolute top-1/3 left-1.5 sm:left-2 right-1.5 sm:right-2 opacity-15 dark:opacity-12">
-                  <div className="space-y-0.5 sm:space-y-1 text-xs font-mono text-gray-600 dark:text-gray-300">
-                    <div className="flex space-x-1">
-                      <span className="text-green-500 dark:text-green-400">const</span>
-                      <span>{"blog = "}</span>
-                    </div>
-                    <div className="flex space-x-1">
-                      <span className="text-yellow-500 dark:text-yellow-400">function</span>
-                      <span className="text-green-500 dark:text-green-400">write()</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <picture>
-                <source srcSet="/img/me-dark.jpg" media="(prefers-color-scheme: dark)" />
-                <img
-                  src="/img/me.png"
-                  alt="Seto Yoki - Full Stack Developer"
-                  className="relative z-10 w-64 h-64 sm:w-72 sm:h-72 md:w-80 md:h-80 lg:w-96 lg:h-96 object-cover rounded-full shadow-2xl hover:scale-105 transition-transform duration-300 border-4 border-white dark:hidden"
-                  onMouseEnter={launchConfetti}
-                  loading="eager"
-                  fetchPriority="high"
-                />
-              </picture>
-              <img
-                src="/img/me-dark.jpg"
-                alt="Seto Yoki - Full Stack Developer"
-                className="relative z-10 hidden w-64 h-64 sm:w-72 sm:h-72 md:w-80 md:h-80 lg:w-96 lg:h-96 object-cover rounded-full shadow-2xl hover:scale-105 transition-transform duration-300 border-4 border-gray-700 dark:block"
-                onMouseEnter={launchConfetti}
-                loading="eager"
-                fetchPriority="high"
-              />
+            <div className="relative w-full max-w-[480px] aspect-square flex items-center justify-center">
+              <Suspense fallback={<img src="/img/me.png" alt="Japanese Shinobi calligraphy emblem" className="w-[82%] h-[82%] object-contain" />}>
+                <HeroEmblem3D onActivate={launchConfetti} />
+              </Suspense>
             </div>
           </div>
         </div>
