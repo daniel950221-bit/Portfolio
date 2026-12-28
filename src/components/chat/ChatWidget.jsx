@@ -423,12 +423,12 @@ export function ChatWidget({ onOpenPhone }) {
       {!isOpen && (
         <div className="fixed bottom-4 right-4 md:bottom-6 md:right-6 z-50">
           <a
-            href="https://t.me/setoyoki0221"
+            href="https://calendly.com/setoyoki0221/30min"
             target="_blank"
             rel="noopener noreferrer"
             className="relative group icon-shine mb-7 flex items-center justify-center bg-white/90 dark:bg-gray-800/90 hover:bg-white dark:hover:bg-gray-800 hover:scale-110 w-10 h-10 md:w-12 md:h-12 rounded-full shadow-lg hover:shadow-xl border border-gray-200/80 dark:border-gray-700/80 hover:border-green-300 dark:hover:border-green-500 transition-all duration-200 backdrop-blur-sm"
-            aria-label="Contact on Telegram"
-            title="Contact on Telegram"
+            aria-label="Schedule a meeting"
+            title="Schedule a meeting"
           >
             <CalendarDays className="h-5 w-5 text-green-600 dark:text-green-400 md:h-6 md:w-6" />
           </a>
